@@ -1,0 +1,901 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: pr
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Not titled yet
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: SNR
+  id: variable
+  parameters:
+    comment: ''
+    value: '20'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [528, 84.0]
+    rotation: 0
+    state: enabled
+- name: c
+  id: variable
+  parameters:
+    comment: ''
+    value: 3e8
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [528, 236.0]
+    rotation: 0
+    state: enabled
+- name: fft_size
+  id: variable
+  parameters:
+    comment: ''
+    value: '8192'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [632, 12.0]
+    rotation: 0
+    state: enabled
+- name: fm_param
+  id: variable_struct
+  parameters:
+    comment: ''
+    field0: fm
+    field1: fc
+    field10: ''
+    field11: ''
+    field12: ''
+    field13: ''
+    field14: ''
+    field15: ''
+    field16: ''
+    field17: ''
+    field18: ''
+    field19: ''
+    field2: fdev
+    field3: inrate
+    field4: outrate
+    field5: ''
+    field6: ''
+    field7: ''
+    field8: ''
+    field9: ''
+    value0: 15e3
+    value1: 102.4e6
+    value10: '0'
+    value11: '0'
+    value12: '0'
+    value13: '0'
+    value14: '0'
+    value15: '0'
+    value16: '0'
+    value17: '0'
+    value18: '0'
+    value19: '0'
+    value2: 75e3
+    value3: 48e3
+    value4: 384e3
+    value5: '0'
+    value6: '0'
+    value7: '0'
+    value8: '0'
+    value9: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [632, 80.0]
+    rotation: 0
+    state: enabled
+- name: fs
+  id: variable
+  parameters:
+    comment: ''
+    value: fm_param.outrate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [528, 12.0]
+    rotation: 0
+    state: enabled
+- name: target
+  id: variable
+  parameters:
+    comment: ''
+    value: np.array([ [3e3, 40e3, 0], [-20e3, 300e3, 0], [1e3, 2e3, 0]])
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [808, 92.0]
+    rotation: 0
+    state: enabled
+- name: wavelength
+  id: variable
+  parameters:
+    comment: ''
+    value: c/fm_param.fc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [528, 172.0]
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_x_0
+  id: analog_sig_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: '1'
+    comment: ''
+    freq: 1e3
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    phase: '0'
+    samp_rate: fm_param.inrate
+    showports: 'False'
+    type: float
+    waveform: analog.GR_TRI_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 912.0]
+    rotation: 180
+    state: enabled
+- name: analog_wfm_tx_0
+  id: analog_wfm_tx
+  parameters:
+    affinity: ''
+    alias: ''
+    audio_rate: int(fm_param.inrate)
+    comment: ''
+    fh: '-1.0'
+    max_dev: fm_param.fdev
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    quad_rate: int(fm_param.outrate)
+    tau: 75e-6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [72, 920.0]
+    rotation: 180
+    state: enabled
+- name: blocks_multiply_conjugate_cc_0
+  id: blocks_multiply_conjugate_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: fft_size
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [936, 536.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_0
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: fft_size
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [512, 536.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_0_0
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: fft_size
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [272, 752.0]
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: fm_param.outrate
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [488, 940.0]
+    rotation: 180
+    state: enabled
+- name: blocks_vector_to_stream_0
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: fft_size
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 552.0]
+    rotation: 0
+    state: enabled
+- name: channels_channel_model_0
+  id: channels_channel_model
+  parameters:
+    affinity: ''
+    alias: ''
+    block_tags: 'False'
+    comment: ''
+    epsilon: '1.0'
+    freq_offset: '0.0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_voltage: '0.707'
+    seed: '0'
+    taps: targets.calculate_target_taps(target, fs,fm_param. fc)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [272, 496.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nEmbedded Python Blocks:\n\nEach time this file is saved,\
+      \ GRC will instantiate the first class it finds\nto get ports and parameters\
+      \ of your block. The arguments to __init__  will\nbe the parameters. All of\
+      \ them are required to have default values!\n\"\"\"\n\nimport struct\nimport\
+      \ time\n\nimport numpy as np\nfrom gnuradio import gr\n\n\nclass blk(\n    gr.sync_block\n\
+      ):  # other base classes are basic_block, decim_block, interp_block\n    \"\"\
+      \"Embedded Python Block example - a simple multiply const\"\"\"\n\n    def __init__(\n\
+      \        self, streamd_id=1, class_id=0, packet_size=1024, sample_rate=1e6,\
+      \ rf_freq=100e6\n    ):  # only default arguments here\n        \"\"\"arguments\
+      \ to this function show up as parameters in GRC\"\"\"\n        gr.sync_block.__init__(\n\
+      \            self,\n            name=\"VITA49 Signal Data Packet Generator\"\
+      ,  # will show up in GRC\n            in_sig=[np.complex64],\n            out_sig=[np.uint8],\n\
+      \        )\n        # if an attribute with the same name as a parameter is found,\n\
+      \        # a callback is registered (properties work, too).\n        self.streamd_id\
+      \ = streamd_id & 0xFFFFFFFF\n        self.class_id = class_id & 0xFFFFFFFFFFFFFFFF\n\
+      \        self.packet_size = packet_size\n        self.sample_rate = sample_rate\n\
+      \        self.rf_freq = rf_freq\n        self.packet_count = 0\n        self.buffer\
+      \ = []\n\n        self.PACKET_TYPE_SIGNAL_DATA = 1\n        self.HEADER_SIZE\
+      \ = 28\n\n    def encode_header(self, payload_len):\n        total_size = (self.HEADER_SIZE\
+      \ + payload_len + 3) // 4\n\n        packet_info = 0\n        packet_info |=\
+      \ 1 << 31  # P bit (Packet)\n        packet_info |= 1 << 30  # C bit (Class\
+      \ ID present)\n        packet_info |= 1 << 29  # X bit (reserved)\n        packet_info\
+      \ |= self.PACKET_TYPE_SIGNAL_DATA << 24  # Packet type (4 bits))\n        packet_info\
+      \ |= 0 << 23  # E bit (no envelope tracking)\n        packet_info |= 1 << 22\
+      \  # Stream ID present\n        packet_info |= 1 << 21  # Integer Timestamp\
+      \ present)\n        packet_info |= 1 << 20  # Fractional timestamp present)\n\
+      \        packet_info |= total_size & 0xFFFF\n\n        stream_id = self.streamd_id\n\
+      \        class_id_high = (self.class_id >> 32) & 0xFFFFFFFF\n        class_id_low\
+      \ = self.class_id & 0xFFFFFFFF\n\n        current_timestamp = time.time()\n\
+      \        ts_int = int(current_timestamp)\n        ts_frac = int((current_timestamp\
+      \ - ts_int) * (1 << 32))\n\n        header = struct.pack(\n            \">IIIIIII\"\
+      ,\n            packet_info,\n            stream_id,\n            class_id_high,\n\
+      \            class_id_low,\n            ts_int,\n            ts_frac,\n    \
+      \        self.packet_count << 28,\n        )\n\n        return header\n\n  \
+      \  def work(self, input_items, output_items):\n        samples = input_items[0]\n\
+      \n        self.buffer.extend(samples)\n\n        output_data = []\n\n      \
+      \  while len(self.buffer) >= self.packet_size:\n            packet_samples =\
+      \ self.buffer[: self.packet_size]\n            self.buffer = self.buffer[self.packet_size\
+      \ :]\n\n            payload = bytearray()\n\n            for sample in packet_samples:\n\
+      \                payload.extend(struct.pack(\">ff\", sample.real, sample.imag))\n\
+      \n            while len(payload) % 4 != 0:\n                payload.append(0)\n\
+      \n            header = self.encode_header(len(payload))\n            packet\
+      \ = header + payload\n\n            output_data.extend(packet)\n\n        n_output\
+      \ = min(len(output_data), len(output_items[0]))\n        output_items[0][:n_output]\
+      \ = output_data[:n_output]\n\n        return n_output\n"
+    affinity: ''
+    alias: ''
+    class_id: '0'
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    packet_size: '1024'
+    rf_freq: fm_param.fc
+    sample_rate: fs
+    streamd_id: '1'
+  states:
+    _io_cache: ('VITA49 Signal Data Packet Generator', 'blk', [('streamd_id', '1'),
+      ('class_id', '0'), ('packet_size', '1024'), ('sample_rate', '1000000.0'), ('rf_freq',
+      '100000000.0')], [('0', 'complex', 1)], [('0', 'byte', 1)], 'Embedded Python
+      Block example - a simple multiply const', ['class_id', 'packet_size', 'rf_freq',
+      'sample_rate', 'streamd_id'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [512, 368.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nEmbedded Python Blocks:\n\nEach time this file is saved,\
+      \ GRC will instantiate the first class it finds\nto get ports and parameters\
+      \ of your block. The arguments to __init__  will\nbe the parameters. All of\
+      \ them are required to have default values!\n\"\"\"\n\nimport struct\n\nimport\
+      \ numpy as np\nfrom gnuradio import gr\n\n\nclass blk(\n    gr.basic_block\n\
+      ):  # other base classes are basic_block, decim_block, interp_block\n    \"\"\
+      \"Embedded Python Block example - a simple multiply const\"\"\"\n\n    def __init__(self):\
+      \  # only default arguments here\n        \"\"\"arguments to this function show\
+      \ up as parameters in GRC\"\"\"\n        gr.basic_block.__init__(\n        \
+      \    self,\n            name=\"VITA49 Signal Data Decoder\",  # will show up\
+      \ in GRC\n            in_sig=[np.uint8],\n            out_sig=[np.complex64],\n\
+      \        )\n        # if an attribute with the same name as a parameter is found,\n\
+      \        # a callback is registered (properties work, too).\n        self.buffer\
+      \ = bytearray()\n        self.pending = np.empty(0, dtype=np.complex64)\n\n\
+      \    @staticmethod\n    def _need(total_len, off, n):\n        return (off +\
+      \ n) <= total_len\n\n    def _decode_packet(self, pkt):\n        total_len =\
+      \ len(pkt)\n        if total_len < 4:\n            return None, 0\n\n      \
+      \  off = 0\n\n        w0 = struct.unpack(\">I\", pkt[off : off + 4])[0]\n  \
+      \      off += 4\n\n        size_words = w0 & 0xFFFF\n        pkt_len = size_words\
+      \ * 4\n        if total_len < pkt_len:\n            return None, 0\n\n     \
+      \   c_flag = (w0 >> 27) & 0x1\n        t_flag = (w0 >> 26) & 0x1\n        tsi\
+      \ = (w0 >> 22) & 0x3\n        tsf = (w0 >> 20) & 0x3\n\n        if not self._need(pkt_len,\
+      \ off, 4):\n            return None, pkt_len\n\n        stream_id = struct.unpack(\"\
+      >I\", pkt[off : off + 4])[0]\n        off += 4\n\n        if c_flag:\n     \
+      \       if not self._need(pkt_len, off, 8):\n                return None, pkt_len\n\
+      \n            off += 8\n\n        if tsi != 0:\n            if not self._need(pkt_len,\
+      \ off, 4):\n                return None, pkt_len\n\n            off += 4\n\n\
+      \        if tsf != 0:\n            if not self._need(pkt_len, off, 4):\n   \
+      \             return None, pkt_len\n\n            off += 4\n\n        trailer_bytes\
+      \ = 4 if t_flag else 0\n        if off > pkt_len - trailer_bytes:\n        \
+      \    return None, pkt_len\n\n        payload = pkt[off : pkt_len - trailer_bytes]\n\
+      \n        usable = len(payload) - (len(payload) % 8)\n        if usable <= 0:\n\
+      \            return np.empty(0, dtype=np.complex64), pkt_len\n\n        pay\
+      \ = memoryview(payload)[:usable]\n\n        f32 = np.frombuffer(pay, dtype=\"\
+      >f4\")\n        if (f32.size % 2) != 0:\n            f32 = f32[: f32.size -\
+      \ 1]\n\n        I = f32[0::2]\n        Q = f32[1::2]\n        samples = (I +\
+      \ 1j * Q).astype(np.complex64, copy=False)\n\n        return samples, pkt_len\n\
+      \n    def general_work(self, input_items, output_items):\n        in_bytes =\
+      \ input_items[0]\n        self.buffer.extend(bytes(in_bytes))\n\n        self.consume(0,\
+      \ len(in_bytes))\n\n        out = output_items[0]\n        out_cap = len(out)\n\
+      \        produced = 0\n\n        if self.pending.size:\n            n = min(out_cap,\
+      \ self.pending.size)\n            out[:n] = self.pending[:n]\n            produced\
+      \ += n\n            out_cap -= n\n\n            if n < self.pending.size:\n\
+      \                self.pending = self.pending[n:]\n                return produced\n\
+      \            else:\n                self.pending = np.empty(0, dtype=np.complex64)\n\
+      \n        iter_guard = 0\n        while out_cap > 0 and iter_guard < 1024:\n\
+      \            iter_guard += 1\n\n            if len(self.buffer) < 4:\n     \
+      \           break\n\n            w0 = struct.unpack(\">I\", self.buffer[0:4])[0]\n\
+      \            size_words = w0 & 0xFFFF\n            pkt_len = size_words * 4\n\
+      \n            if len(self.buffer) < pkt_len:\n                break\n\n    \
+      \        pkt = bytes(self.buffer[:pkt_len])\n            self.bufffer = self.buffer[pkt_len:]\n\
+      \n            samples, consumed_len = self._decode_packet(pkt)\n           \
+      \ if samples is None:\n                continue\n\n            if samples.size\
+      \ == 0:\n                continue\n\n            n = min(out_cap, samples.size)\n\
+      \            out[produced : produced + n] = samples[:n]\n            produced\
+      \ += n\n            out_cap -= n\n            if n < samples.size:\n       \
+      \         self.pending = samples[n:]\n                break\n\n        return\
+      \ produced\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('VITA49 Signal Data Decoder', 'blk', [], [('0', 'byte', 1)], [('0',
+      'complex', 1)], 'Embedded Python Block example - a simple multiply const', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 400.0]
+    rotation: 0
+    state: enabled
+- name: fft_vxx_0
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: fft_size
+    forward: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: window.blackmanharris(fft_size)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [680, 504.0]
+    rotation: 0
+    state: enabled
+- name: fft_vxx_1
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: fft_size
+    forward: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: window.blackmanharris(fft_size)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [680, 720.0]
+    rotation: 0
+    state: enabled
+- name: fft_vxx_2
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: fft_size
+    forward: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: window.blackmanharris(fft_size)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1120, 520.0]
+    rotation: 0
+    state: enabled
+- name: import_0
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import numpy as np
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 84.0]
+    rotation: 0
+    state: enabled
+- name: low_pass_filter_0
+  id: low_pass_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    cutoff_freq: fm_param.fdev
+    decim: '1'
+    gain: '1'
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: fm_param.outrate
+    type: fir_filter_ccf
+    width: 2e3
+    win: window.WIN_KAISER
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [64, 496.0]
+    rotation: 0
+    state: enabled
+- name: low_pass_filter_0_0
+  id: low_pass_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    cutoff_freq: fm_param.inrate/2
+    decim: '1'
+    gain: '1'
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: fm_param.outrate
+    type: fir_filter_fff
+    width: 2e3
+    win: window.WIN_KAISER
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [320, 912.0]
+    rotation: 180
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '1.0'
+    axislabels: 'True'
+    bw: fs
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1208, 296.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '1024'
+    srate: fs
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1552, 536.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_1
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '1024'
+    srate: fs
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1208, 384.0]
+    rotation: 0
+    state: enabled
+- name: targets
+  id: epy_module
+  parameters:
+    alias: ''
+    comment: ''
+    source_code: "# this module will be imported in the into your flowgraph\ndef calculate_target_taps(targets,\
+      \ fs, fc):\n    import numpy as np\n\n    c = 3e8\n    lambda_c = c / fc\n\n\
+      \    x = targets[:, 0]\n    y = targets[:, 1]\n    v_r = targets[:, 2]\n\n \
+      \   ranges = np.sqrt(x**2 + y**2)\n    delay_s = 2 * ranges / c\n    delay_samples\
+      \ = np.round(delay_s * fs).astype(int)\n    doppler_hz = 2 * v_r / lambda_c\n\
+      \    phases = 2 * np.pi * doppler_hz / fs\n\n    max_delay = delay_samples.max()\n\
+      \    taps = np.zeros(max_delay + 1, dtype=complex)\n    taps[delay_samples]\
+      \ = np.exp(1j * phases)\n\n    return taps\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [808, 36.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [analog_sig_source_x_0, '0', blocks_throttle2_0, '0']
+- [analog_wfm_tx_0, '0', low_pass_filter_0, '0']
+- [blocks_multiply_conjugate_cc_0, '0', fft_vxx_2, '0']
+- [blocks_stream_to_vector_0, '0', fft_vxx_0, '0']
+- [blocks_stream_to_vector_0_0, '0', fft_vxx_1, '0']
+- [blocks_throttle2_0, '0', low_pass_filter_0_0, '0']
+- [blocks_vector_to_stream_0, '0', qtgui_time_sink_x_0, '0']
+- [channels_channel_model_0, '0', blocks_stream_to_vector_0, '0']
+- [channels_channel_model_0, '0', epy_block_0, '0']
+- [epy_block_0, '0', epy_block_1, '0']
+- [epy_block_1, '0', qtgui_freq_sink_x_0, '0']
+- [epy_block_1, '0', qtgui_time_sink_x_1, '0']
+- [fft_vxx_0, '0', blocks_multiply_conjugate_cc_0, '0']
+- [fft_vxx_1, '0', blocks_multiply_conjugate_cc_0, '1']
+- [fft_vxx_2, '0', blocks_vector_to_stream_0, '0']
+- [low_pass_filter_0, '0', blocks_stream_to_vector_0_0, '0']
+- [low_pass_filter_0, '0', channels_channel_model_0, '0']
+- [low_pass_filter_0_0, '0', analog_wfm_tx_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
